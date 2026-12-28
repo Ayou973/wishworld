@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17122d">
+<title>WishWorld — Make someone's day</title>
+<meta name="description" content="Create beautiful personalized greetings for every occasion with WishWorld.">
+<style>
+:root{--bg:#100d20;--panel:#1d1833;--panel2:#282142;--ink:#fff9f0;--muted:#c5bdd9;--gold:#ffd477;--pink:#ff8eb7;--line:#ffffff20}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#38245d 0,transparent 42%),radial-gradient(ellipse at 100% 20%,#4a234e 0,transparent 35%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{max-width:1120px;margin:auto;padding:22px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{font-weight:900;font-size:1.55rem;letter-spacing:-.04em}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:.9rem}
+main{max-width:1120px;margin:auto;padding:18px 22px 60px}.hero{text-align:center;padding:42px 10px 30px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.17em;font-size:.75rem;font-weight:800}.hero h1{font-size:clamp(2.3rem,7vw,4.8rem);line-height:1.02;margin:14px 0;background:linear-gradient(90deg,#fff5d6,#ffd477,#ff9ec1);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:620px;margin:0 auto;font-size:1.05rem;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:22px;align-items:start}.panel{background:#1c1730eF;border:1px solid var(--line);border-radius:24px;padding:23px;box-shadow:0 18px 60px #0003}.panel h2{margin:0 0 6px;font-size:1.3rem}.sub{color:var(--muted);font-size:.9rem;margin:0 0 20px}
+label{display:block;font-size:.88rem;font-weight:700;margin:15px 0 7px;color:#f3eafa}input,textarea,select{width:100%;padding:13px 14px;border:1px solid #ffffff25;border-radius:12px;background:#100d20;color:white;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd47720}textarea{min-height:94px;resize:vertical}select option{background:#1d1833}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,.button{border:0;border-radius:13px;padding:13px 17px;background:linear-gradient(110deg,#ffd477,#ff9ebc);color:#25152a;font-weight:850;font-size:.95rem;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px}button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-1px)}.secondary{background:#ffffff12;color:white;border:1px solid var(--line)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{flex:1}
+.preview-wrap{position:sticky;top:16px}.preview-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin:0 3px 10px}.card{min-height:420px;border-radius:23px;position:relative;overflow:hidden;padding:32px 25px;display:flex;flex-direction:column;justify-content:center;text-align:center;isolation:isolate;border:1px solid #ffffff35;box-shadow:0 25px 70px #0005;background:linear-gradient(145deg,#43215e,#171c45 60%,#11152e)}.card:before,.card:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}.card:before{width:230px;height:230px;background:#ffca6b55;top:-100px;right:-70px}.card:after{width:190px;height:190px;background:#ff8eb755;bottom:-90px;left:-60px}.card .emoji{font-size:3.2rem;margin-bottom:14px}.card .small{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:#ffe7ad;font-weight:800}.card h2{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3rem);line-height:1.08;margin:15px 0;color:#fff4d9;text-shadow:0 4px 20px #0005}.card .message{font-size:1rem;line-height:1.65;max-width:430px;margin:0 auto;color:#fff}.card .from{margin-top:25px;color:#ffdda0;font-weight:700}.spark{position:absolute;animation:twinkle 2.5s infinite ease-in-out;opacity:.8}.s1{top:14%;left:12%}.s2{right:13%;bottom:17%;animation-delay:.8s}.s3{top:24%;right:20%;animation-delay:1.4s}@keyframes twinkle{50%{transform:scale(1.5) rotate(30deg);opacity:.3}}
+.theme-birthday{background:linear-gradient(145deg,#7a285e,#31205e 60%,#17152e)}.theme-love{background:linear-gradient(145deg,#7b234a,#4a214f 60%,#20152e)}.theme-nature{background:linear-gradient(145deg,#1d624f,#173c46 60%,#14252c)}.theme-elegant{background:linear-gradient(145deg,#303044,#171725 60%,#33263d)}.theme-festive{background:linear-gradient(145deg,#8b302b,#294d40 60%,#172a2c)}
+.hint{font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:12px}.notice{display:none;margin-top:14px;padding:12px;border-radius:12px;background:#1e754a33;border:1px solid #5bd39b55;color:#c8ffe1;font-size:.88rem}.notice.show{display:block}.footer{text-align:center;color:#a99fbd;font-size:.82rem;margin-top:34px}.hidden{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.preview-wrap{position:static;grid-row:1}.card{min-height:370px}.hero{padding-top:24px}header{padding-bottom:8px}}
+@media(max-width:440px){.two{grid-template-columns:1fr}.panel{padding:18px}.actions button{min-width:100%}.card{padding:25px 18px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">Wish<span>World</span> ✦</div><div class="tag">A little joy, shared everywhere.</div></div><div class="tag">Free greeting maker</div></header>
+<main>
+<section class="hero" id="intro"><div class="eyebrow">Every moment deserves a wish</div><h1>Make someone's day.</h1><p>Create a beautiful greeting, add a personal message, and send a special link to someone you care about.</p></section>
+<section id="creator" class="layout">
+<div class="panel">
+<h2>Create your greeting</h2><p class="sub">Fill in a few details. Your card updates as you type.</p>
+<label for="occasion">Occasion</label>
+<select id="occasion">
+<option value="✨ A special wish" data-emoji="✨">Just because</option>
+<option value="🎂 Happy Birthday" data-emoji="🎂">Birthday</option>
+<option value="❤️ With love" data-emoji="❤️">Anniversary / Love</option>
+<option value="🎄 Merry Christmas" data-emoji="🎄">Christmas</option>
+<option value="🎆 Happy New Year" data-emoji="🎆">New Year</option>
+<option value="💍 Congratulations" data-emoji="💍">Wedding / Engagement</option>
+<option value="🎓 Congratulations" data-emoji="🎓">Graduation</option>
+<option value="🌟 Well done!" data-emoji="🌟">Achievement</option>
+<option value="🙏 Thank you" data-emoji="🙏">Thank you</option>
+<option value="🌷 Get well soon" data-emoji="🌷">Get well soon</option>
+<option value="🌸 Happy Mother's Day" data-emoji="🌸">Mother's Day</option>
+<option value="💙 Happy Father's Day" data-emoji="💙">Father's Day</option>
+</select>
+<div class="two"><div><label for="to">To</label><input id="to" maxlength="45" placeholder="Recipient's name"></div><div><label for="from">From</label><input id="from" maxlength="45" placeholder="Your name"></div></div>
+<label for="message">Your message</label><textarea id="message" maxlength="500" placeholder="Write something heartfelt...">Wishing you happiness, laughter and beautiful moments. May your day be filled with everything that makes you smile!</textarea>
+<label for="theme">Card style</label><select id="theme"><option value="theme-default">Golden glow</option><option value="theme-birthday">Birthday sparkle</option><option value="theme-love">Love & romance</option><option value="theme-nature">Fresh & peaceful</option><option value="theme-elegant">Elegant midnight</option><option value="theme-festive">Festive joy</option></select>
+<div class="actions"><button id="make">Create shareable link ↗</button><button class="secondary" id="reset" type="button">Start over</button></div>
+<p class="hint">Your greeting is saved inside its link. No account is needed, and links have no automatic expiry. Anyone with the link can view it.</p>
+<div class="notice" id="notice" role="status"></div>
+<div id="shareTools" class="hidden">
+<label for="shareUrl">Your greeting link</label><input id="shareUrl" readonly>
+<div class="actions"><button id="copy" class="secondary">Copy link</button><button id="whatsapp">Share on WhatsApp</button></div>
+</div>
+</div>
+<div class="preview-wrap"><div class="preview-label"><span>LIVE PREVIEW</span><span>✦ Made with WishWorld</span></div><article class="card" id="card"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="emoji" id="pEmoji">✨</div><div class="small" id="pOccasion">A special wish</div><h2 id="pTitle">A little joy for you</h2><p class="message" id="pMessage">Wishing you happiness, laughter and beautiful moments. May your day be filled with everything that makes you smile!</p><div class="from" id="pFrom">With warm wishes</div></article></div>
+</section>
+<section id="view" class="hidden">
+<div class="panel" style="max-width:760px;margin:0 auto;text-align:center"><p class="eyebrow">A message made just for you</p><article class="card" id="sharedCard"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="emoji" id="vEmoji"></div><div class="small" id="vOccasion"></div><h2 id="vTitle"></h2><p class="message" id="vMessage"></p><div class="from" id="vFrom"></div></article><div class="actions" style="justify-content:center"><button id="shareViewed">Share this greeting</button><button class="secondary" id="makeOwn">Make your own greeting</button></div><p class="hint">Created with WishWorld ✦</p></div>
+</section>
+<div class="footer">© <span id="year"></span> WishWorld · Made to make moments memorable.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['occasion','to','from','message','theme'];
+const defaults={occasion:'✨ A special wish',to:'',from:'',message:'Wishing you happiness, laughter and beautiful moments. May your day be filled with everything that makes you smile!',theme:'theme-default'};
+let currentShare='';
+function getData(){return {o:$('occasion').value,to:$('to').value.trim(),from:$('from').value.trim(),m:$('message').value.trim(),t:$('theme').value};}
+function emojiFor(){return $('occasion').selectedOptions[0]?.dataset.emoji||'✨';}
+function renderPreview(){const d=getData();$('pEmoji').textContent=emojiFor();$('pOccasion').textContent=d.o;$('pTitle').textContent=d.to?`For ${d.to}`:'A little joy for you';$('pMessage').textContent=d.m||'Your heartfelt message will appear here.';$('pFrom').textContent=d.from?`With love, ${d.from}`:'With warm wishes';$('card').className='card '+d.t;}
+fields.forEach(id=>$(id).addEventListener('input',renderPreview));
+function encode(data){const bytes=new TextEncoder().encode(JSON.stringify(data));let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function decode(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes));}
+function linkFor(d){const url=new URL(location.href);url.hash='wish='+encode(d);return url.toString();}
+function showNotice(msg){$('notice').textContent=msg;$('notice').classList.add('show');}
+$('make').addEventListener('click',()=>{const d=getData();if(!d.m){showNotice('Please add a message before creating your greeting.');return;}currentShare=linkFor(d);$('shareUrl').value=currentShare;$('shareTools').classList.remove('hidden');showNotice('Your greeting link is ready! Copy it or share it on WhatsApp.');});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);showNotice('Link copied. You can paste it anywhere!');}catch(e){$('shareUrl').select();document.execCommand('copy');showNotice('Link copied.');}});
+$('whatsapp').addEventListener('click',()=>{const d=getData();const url=currentShare||linkFor(d);const msg=`I made a special greeting for you on WishWorld ✨ ${url}`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});
+$('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('shareTools').classList.add('hidden');$('notice').classList.remove('show');renderPreview();});
+function displayShared(d){$('intro').classList.add('hidden');$('creator').classList.add('hidden');$('view').classList.remove('hidden');$('vEmoji').textContent=emojiFromOccasion(d.o);$('vOccasion').textContent=d.o||'A special wish';$('vTitle').textContent=d.to?`For ${d.to}`:'A little joy for you';$('vMessage').textContent=d.m||'';$('vFrom').textContent=d.from?`With love, ${d.from}`:'With warm wishes';$('sharedCard').className='card '+(d.t||'theme-default');currentShare=location.href;}
+function emojiFromOccasion(o){const match=(o||'').match(/^\p{Emoji_Presentation}/u);return match?match[0]:'✨';}
+$('shareViewed').addEventListener('click',async()=>{const text=`A special greeting for you ✨ ${location.href}`;if(navigator.share){try{await navigator.share({title:'A greeting from WishWorld',text,url:location.href});}catch(e){}}else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');}});
+$('makeOwn').addEventListener('click',()=>{location.hash='';location.reload();});
+$('year').textContent=new Date().getFullYear();
+renderPreview();
+if(location.hash.startsWith('#wish=')){try{const d=decode(location.hash.slice(6));if(d&&typeof d.m==='string')displayShared(d);else throw Error();}catch(e){showNotice('This greeting link could not be read. It may be incomplete.');}}
+</script>
+</body></html>
